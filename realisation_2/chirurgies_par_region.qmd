@@ -1,0 +1,125 @@
+---
+title: "Délais d'attente de chirurgies par région"
+format: html
+---
+
+```{r}
+#| label: libraries et donnees
+#| include: false
+library(tidyverse)
+library(gt)
+library(scales)
+library(testthat)
+library(crosstalk)
+library(plotly)
+
+#importation fichier chirurgies
+chirurgie <- read.csv("Chirurgie_ListeAttente.csv")
+
+#ajouter une colonne avec l'année financière
+chirurgie_avec_annee <- chirurgie |>
+  mutate(Annee = paste0("20", substr(PeriodeAttente, 1, 2),
+                        "-20", substr(PeriodeAttente, 3, 4)))
+
+```
+
+```{r}
+#| label: tableau regions
+#| include: false
+#creer tableau de correspondance des régions
+regions <- tibble(
+  Code_region = c(
+    "RSS01", "RSS02", "RSS03", "RSS04",
+    "RSS05", "RSS06", "RSS07", "RSS08",
+    "RSS09", "RSS10", "RSS11", "RSS12",
+    "RSS13", "RSS14", "RSS15", "RSS16"
+  ),
+  Nom_region = c(
+    "Bas-Saint-Laurent",
+    "Saguenay–Lac-Saint-Jean",
+    "Capitale-Nationale",
+    "Mauricie et Centre-du-Québec",
+    "Estrie",
+    "Montréal",
+    "Outaouais",
+    "Abitibi-Témiscamingue",
+    "Côte-Nord",
+    "Nord-du-Québec",
+    "Gaspésie–Îles-de-la-Madeleine",
+    "Chaudière-Appalaches",
+    "Laval",
+    "Lanaudière",
+    "Laurentides",
+    "Montérégie"
+  )
+)
+
+```
+
+
+```{r}
+#| label: préparation
+
+donnees_graphique <- chirurgie_avec_annee |>
+  left_join(regions, by = c("Region" = "Code_region")) |>
+  group_by(Nom_region, Annee, Delais_d.attente) |>
+  summarise(
+    Total_chirurgies = sum(Total, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(id = row_number())
+
+donnees_partagees <- SharedData$new(
+  donnees_graphique,
+  key = ~id,
+  group = "regions"
+)
+```
+
+
+```{r}
+#| label: menu de sélection
+filter_select(
+  id = "region",
+  label = "Sélectionner une région :",
+  sharedData = donnees_partagees,
+  group = ~Nom_region,
+  multiple = FALSE,
+  allLevels = FALSE
+)
+```
+
+
+```{r}
+#| label: creer graphique
+plot_ly(
+  data = donnees_partagees,
+  x = ~Total_chirurgies,
+  y = ~Annee,
+  color = ~Delais_d.attente,
+  colors = c(
+    "0 à 6 mois" = "green3",
+    "6 à 12 mois" = "yellow1",
+    "Plus d'1 an" = "red3"
+  ),
+  type = "bar",
+  orientation = "h"
+) |>
+  layout(
+    barmode = "group",
+    title = list(
+      text = "Nombre de chirurgies selon le temps d'attente"
+    ),
+    xaxis = list(
+      title = "Nombre de chirurgies",
+      tickformat = ","
+    ),
+    yaxis = list(
+      title = "Année financière"
+    ),
+    legend = list(
+      title = list(text = "Temps d'attente")
+    )
+  )
+```
+
