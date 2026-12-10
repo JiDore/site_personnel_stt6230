@@ -1,20 +1,45 @@
 ---
-title: "Prénom Nom"
+title: "J. Dore"
 embed-resources: true
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
 ## Présentation
 
-Court paragraphe de présentation académique ou professionnelle.
+- Étudiante à la maîtrise en biostatistique à l'Université Laval
+- Baccalauréat en psychologie: concentration neurosciences et en
+  biologie: concentration sciences de la santé de l'Université Bishops
+
+Qu'est-ce que la biostatistique?
+
+Ce domaine est situé à l'intersection stratégique de l'analyse des
+données (la statistique et l'apprentissage automatique) et les sciences
+de la santé, surtout les sciences biomédicales. Le programme de maîtrise
+se concentre sur l'apprentissage de plusieurs méthodes statistiques
+pouvant être appliquées aux domaines de la santé des populations, de la
+médecine, de la pharmaceutique, de la santé durable, et plus.
 
 ## Intérêts
 
-- Science des données
-- Programmation R
-- Visualisation
+\- Science des données et analyses statistiques
+
+\- Programmation R et Python
+
+\- Visualisation et études descriptives
+
+\- Épidémiologie
+
+\- Santé publique
+
+\- Sciences de la conservation
+
+\- Études interdisciplinaires incluant la psychologie et d'autres
+sciences de la santé
 
 ## Liens
 
-- GitHub: <https://github.com/identifiant>
+- GitHub: <https://github.com/JiDore>
 - Site publié: <https://identifiant.github.io/nom-du-depot/>
 - Portfolio public ou trace publique, si autorisé: <lien>
