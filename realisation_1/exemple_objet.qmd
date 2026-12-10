@@ -1,0 +1,112 @@
+---
+title: "Exemple objet et méthodes"
+format: html
+embed-resources: true
+---
+
+**Contexte:** créer une fonction qui calcule la moyenne des notes d'un étudiant
+
+Première version de la fonction:
+
+```{r}
+resume_notes <- function(notes, na.rm = FALSE) {
+  mean(notes, na.rm = na.rm)
+}
+```
+
+**Création de la classe**
+
+Modifier la fonction resume_notes pour retourner un objet de classe "resume_notes".
+
+```{r}
+resume_notes <- function(notes, na.rm = FALSE) {
+  moyenne <- mean(notes, na.rm = na.rm)
+  
+  class(moyenne) <- "resume_notes"
+  return(moyenne)
+}
+```
+
+Vérifier le résultat:
+
+```{r}
+resultat <- resume_notes(c(99, 95, 88))
+class(resultat)
+```
+
+**Création d'une méthode S3**
+
+Créer une méthode de la fonction générique print() qui affiche les résultats selon les règles suivantes:
+
+- si la moyenne est NA, afficher "La moyenne ne peut pas être calculée en présence de valeurs manquantes."
+
+- si la moyenne est inférieure à 60, afficher "La moyenne de l'étudiant est de \[la moyenne\]. Résultat insuffisant."
+
+- si la moyenne est supérieure à 60, afficher "La moyenne de l'étudiant est de \[la moyenne\]. Résultat réussi!"
+
+Assurer que la méthode accepte des arguments supplémentaires transmis à cat().
+
+```{r}
+print.resume_notes <- function(x, ...) {
+  
+  if (is.na(x)) {
+    cat("La moyenne ne peut pas être calculée en présence de valeurs manquantes.\n", ...)
+  } else if (x < 60) {
+  cat("La moyenne de l'étudiant est de", x,"%. Résultat insuffisant.\n", ...)
+  } else {
+    cat("La moyenne de l'étudiant est de", x,"%. Résultat résussi!\n", ...)
+  }
+  invisible(x)
+  }
+```
+
+**Vérifications**
+
+```{r}
+resume_notes(c(50, 40, 46.5))
+```
+
+```{r}
+resume_notes(c(88, 97, 95))
+```
+
+```{r}
+resume_notes(c(NA, 70, 80))
+```
+
+```{r}
+resultat <- resume_notes(c(70, 80, 60))
+
+print(resultat, sep = " * ")
+```
+
+**Ajout d'une méthode summary()**
+
+Méthode summary pour la classe "resume_notes"
+
+```{r}
+summary.resume_notes <- function(objet, ...) {
+  
+  cat("Résumé des notes\n")
+  cat("----------------\n")
+  cat("Moyenne :", objet, "%\n")
+  cat("Classe :", class(objet), "\n")
+  
+  if (is.na(objet)) {
+    cat("Résultat: Impossible à déterminer\n")
+  } else if (objet < 60) {
+    cat("Résultat: Insuffisant\n")
+  } else {
+    cat("Résultat: Réussi!\n")
+  }
+  
+  invisible(objet)
+}
+```
+
+Exemple d'utilisation
+
+```{r}
+resultat <- resume_notes(c(88, 95, 99))
+summary(resultat)
+```

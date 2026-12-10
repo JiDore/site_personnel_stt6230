@@ -5,21 +5,19 @@ embed-resources: true
 
 ## Réalisation 1: trace du portfolio
 
-Contexte:
+Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la semaine 11
 
-Production:
+Production: Un rapport quarto qui démontre le code pour créer une fonction qui calcule la moyenne des notes d’un étudiant et fait en sorte que la fonction retourne un objet de classe "resume_notes". Ensuite le rapport montre comment créer des méthodes print() et summary() pour la classe.
 
-Outils:
+Outils: R, Quarto
 
-Validation ou vérification:
+Validation ou vérification: class(resultat) donne bien "resume_notes"; print() affiche le message qu'on veut selon les notes données, le calcul de moyenne traite les NA de la manière voulue, la méthode print() accepte des arguments supplémentaires transmis à cat(), vérifier le output de summary().
 
-Ce que cette réalisation démontre:
+Ce que cette réalisation démontre: Programmation orientée objet. Créer une classe et des méthodes S3 qui sont spécifiques à cette classe. Présenter la démarche dans un rapport. Faire plusieurs vérifications pour s'assurer que les arguments sont traités de la manière voulue.
 
-Limite ou amélioration possible:
+Limite ou amélioration possible: Une amélioration serait de créer aussi une méthode plot() pour cette classe.
 
-Trace source dans le portfolio:
-
-Lien public, seulement si autorisé:
+Trace source dans le portfolio: [portfolio-stt6230-jidor2/semaines/semaine-11/exemple_objet.html at main · STT-4230-6230/portfolio-stt6230-jidor2](https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html)
 
 ## Réalisation 2: projet ou module avancé
 
