@@ -9,6 +9,10 @@ Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la se
 
 Production: Un rapport quarto qui démontre le code pour créer une fonction qui calcule la moyenne des notes d’un étudiant et fait en sorte que la fonction retourne un objet de classe "resume_notes". Ensuite le rapport montre comment créer des méthodes print() et summary() pour la classe.
 
+<a href="realisation_1/exemple_objet.html" target="_blank">
+  Consulter le rapport
+</a>
+
 Outils: R, Quarto
 
 Validation ou vérification: class(resultat) donne bien "resume_notes"; print() affiche le message qu'on veut selon les notes données, le calcul de moyenne traite les NA de la manière voulue, la méthode print() accepte des arguments supplémentaires transmis à cat(), vérifier le output de summary().
