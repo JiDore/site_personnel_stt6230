@@ -25,13 +25,13 @@ Trace source dans le portfolio: [portfolio-stt6230-jidor2/semaines/semaine-11/ex
 
 ## Réalisation 2: projet ou module avancé
 
-Contexte:
+Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régions différentes du Québec.
 
-Production:
+Production: Un rapport quarto avec un menu de sélection et pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
 
-Outils:
+Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly
 
-Validation ou vérification:
+Validation ou vérification: Les vérifications sont dans chirurgies_fonctions.R. On vérifie que la fonction qui produit les graphiques 
 
 Ce que cette réalisation démontre:
 

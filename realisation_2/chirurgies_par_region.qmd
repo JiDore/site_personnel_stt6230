@@ -1,10 +1,13 @@
 ---
 title: "Délais d'attente de chirurgies par région"
-format: html
+format:
+  html:
+    code-fold: true
+    code-summary: "Afficher le code"
 ---
 
 ```{r}
-#| label: libraries et donnees
+#| label: libraries
 #| include: false
 library(tidyverse)
 library(gt)
@@ -13,6 +16,22 @@ library(testthat)
 library(crosstalk)
 library(plotly)
 
+```
+
+## Projet et source
+
+L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](Taux d'occupation et temps d'attente dans les urgences du Québec - Index Santé) avec un Git Action, et les données des chirurgies proviennent de [Données Québec](Chirurgies - Portrait de la liste d'attente - Chirurgies - Portrait des délais d'attente - Données Québec).
+
+Pour les chirurgies, le jeu de données compte les interventions en attente au bloc opératoire selon la période financière, la région socio-sanitaire, le délai d'attente (0-6 mois, 6-12 mois, et plus d'un an), et la spécialité.
+
+Ici je vais montrer les graphiques qu'on a produit pour les délais d'attente des chirurgies dans chaque région.
+
+#### Importation des données et préparation
+
+Nous regroupons les chirurgies par année financière, le total des 13 périodes financières.
+
+```{r}
+#| label: importation données
 #importation fichier chirurgies
 chirurgie <- read.csv("Chirurgie_ListeAttente.csv")
 
@@ -25,7 +44,6 @@ chirurgie_avec_annee <- chirurgie |>
 
 ```{r}
 #| label: tableau regions
-#| include: false
 #creer tableau de correspondance des régions
 regions <- tibble(
   Code_region = c(
@@ -56,7 +74,6 @@ regions <- tibble(
 
 ```
 
-
 ```{r}
 #| label: préparation
 
@@ -76,7 +93,6 @@ donnees_partagees <- SharedData$new(
 )
 ```
 
-
 ```{r}
 #| label: menu de sélection
 filter_select(
@@ -89,6 +105,47 @@ filter_select(
 )
 ```
 
+```{r}
+#| label: enlever option menu all
+htmltools::tags$script(
+  htmltools::HTML("
+    $(function() {
+      const select = document.querySelector('#region select');
+      const menu = select && select.selectize;
+
+      if (!menu) return;
+
+      // Retirer l'option (all)
+      menu.removeOption('');
+
+      // Choisir la première région par défaut
+      const premiereRegion = Object.keys(menu.options)
+        .find(region => region !== '');
+
+      if (premiereRegion) {
+        menu.setValue(premiereRegion);
+      }
+
+      // Actualiser le sous-titre selon la région choisie
+      menu.on('change', function(region) {
+        document.getElementById('titre-region').textContent =
+          'Région : ' + region;
+      });
+
+      document.getElementById('titre-region').textContent =
+        'Région : ' + premiereRegion;
+    });
+  ")
+)
+```
+
+```{r}
+#| label: titre graphique
+htmltools::tags$h4(
+  id = "titre-region",
+  "Région sélectionnée"
+)
+```
 
 ```{r}
 #| label: creer graphique
@@ -115,7 +172,8 @@ plot_ly(
       tickformat = ","
     ),
     yaxis = list(
-      title = "Année financière"
+      title = "Année financière",
+      autorange = "reversed"
     ),
     legend = list(
       title = list(text = "Temps d'attente")
@@ -123,3 +181,41 @@ plot_ly(
   )
 ```
 
+On vérifie les colonnes du jeu de données et que les données sont bien téléchargées.
+
+```{r}
+#| label: verifier données
+library(testthat)
+
+test_that("les données du graphique ont la bonne structure", {
+  expect_true(all(c(
+    "Nom_region",
+    "Annee",
+    "Delais_d.attente",
+    "Total_chirurgies"
+  ) %in% names(donnees_graphique)))
+
+  expect_true(nrow(donnees_graphique) > 0)
+
+  expect_true(all(
+    donnees_graphique$Total_chirurgies >= 0
+  ))
+})
+```
+
+On vérifie ensuite que les 16 régions socio-sanitaires du Québec sont présentes et qu'il n'y ait pas de doublons.
+
+```{r}
+test_that("les régions sont correctement définies", {
+  expect_equal(nrow(regions), 16)
+
+  expect_equal(
+    length(unique(regions$Code_region)),
+    16
+  )
+
+  expect_true(
+    all(regions$Nom_region %in% donnees_graphique$Nom_region)
+  )
+})
+```
