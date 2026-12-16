@@ -240,7 +240,7 @@ htmltools::tagList(
 
 ```{r}
 #| label: enlever option menu all
-#| include: false
+#| echo: false
 
 htmltools::tags$script(
   htmltools::HTML("
@@ -292,7 +292,7 @@ Pour chaque année financière nous avons trois barres qui représentent les tro
 
 ```{r}
 #| label: menu graphique
-#| include: false
+#| echo: false
 crosstalk::filter_select(
   id = "region",
   label = "Sélectionner une région pour le graphique :",
@@ -305,7 +305,7 @@ crosstalk::filter_select(
 
 ```{r}
 #| label: titre graphique
-#| include: false
+#| echo: false
 htmltools::tags$h4(
   id = "titre-region",
   "Région sélectionnée"
