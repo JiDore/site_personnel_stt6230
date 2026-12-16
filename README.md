@@ -50,8 +50,8 @@ Dernier commit pour le site:
 
 [Page du dernier commit](https://github.com/JiDore/site_personnel_stt6230/commit/f3fbda9eecfc3567df65d21f4a8e6b438ce56add)
 
-Les deux réalisations sont dans la page Réalisations. Les rapports des réalisations peuvent être accédés aussi par ces liens:
+Les deux réalisations sont dans la page Réalisations. Voici les rapports quartos des réalisations:
 
-<a href="realisation_1/exemple_objet.html" target="_blank"> Réalisation 1 </a>
+[Réalisation 1](https://jidore.github.io/site_personnel_stt6230/realisation_1/exemple_objet.html)
 
-<a href="realisation_2/chirurgies_par_region.html" target="_blank"> Réalisation 2 </a>
+[Réalisation 2](Délais d’attente de chirurgies par région – J. Dore)
