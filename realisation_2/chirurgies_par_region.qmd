@@ -348,7 +348,8 @@ plot_ly(
 
 ## Vérifications
 
-Il y a plusieurs tests à faire pour valider l'importation des données et la création des figures.
+Il y a plusieurs tests à faire pour valider l'importation des données et la validité des regroupements et des
+transformations.
 
 Premièrement, on peut vérifier que les colonnes du jeu de données et que les données sont bien téléchargées.
 
@@ -390,3 +391,53 @@ test_that("les régions sont correctement définies", {
   )
 })
 ```
+
+Ensuite, on vérifie que les pourcentages sont cohérents.La tolérance de déviation de 0.02
+tient compte de l'arrondissement à deux décimales.
+```{r}
+test_that("les pourcentages totalisent 100 %", {
+
+  totaux <- donnees_graphique |>
+    group_by(Nom_region, Annee) |>
+    summarise(
+      total_pourcentage = sum(Pourcentage),
+      .groups = "drop"
+    )
+
+  expect_true(
+    all(abs(totaux$total_pourcentage - 100) <= 0.02)
+  )
+
+})
+```
+De plus, on peut vérifier les valeurs des pourcentages et nombres pour s'assurer
+qu'il n'y a pas de pourcentages impossibles ou de valeurs manquantes.
+```{r}
+test_that("les nombres et pourcentages sont valides", {
+
+  expect_true(all(
+    is.finite(donnees_graphique$Total_chirurgies)
+  ))
+
+  expect_true(all(
+    donnees_graphique$Pourcentage >= 0 &
+    donnees_graphique$Pourcentage <= 100
+  ))
+
+})
+```
+Et finalement, on peut vérifier qu'il n'y a pas eu d'erreur dans le regroupement des données
+en comparant le total de chirurgies dans les données originales avec le total dans
+les données regroupées.
+
+```{r}
+test_that("le regroupement conserve le nombre de chirurgies", {
+
+  expect_equal(
+    sum(donnees_graphique$Total_chirurgies),
+    sum(chirurgie$Total, na.rm = TRUE)
+  )
+
+})
+```
+
