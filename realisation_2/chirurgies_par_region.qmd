@@ -21,7 +21,7 @@ library(DT)
 
 ## Projet et source
 
-L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](Taux%20d'occupation%20et%20temps%20d'attente%20dans%20les%20urgences%20du%20Québec%20-%20Index%20Santé) avec un Git Action. Les données des chirurgies, eux, proviennent de [Données Québec](Chirurgies%20-%20Portrait%20de%20la%20liste%20d'attente%20-%20Chirurgies%20-%20Portrait%20des%20délais%20d'attente%20-%20Données%20Québec).
+L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](https://www.indexsante.ca/urgences/) avec un Git Action. Les données des chirurgies, eux, proviennent de [Données Québec](https://www.donneesquebec.ca/recherche/dataset/chirurgies-portrait-de-la-liste-d-attente/resource/7c83f4be-bc3a-4756-86db-115e8ead93f1).
 
 Pour les chirurgies, le jeu de données compte les interventions en attente au bloc opératoire selon la période financière, la région socio-sanitaire, le délai d'attente (0-6 mois, 6-12 mois, et plus d'un an), et la spécialité.
 
@@ -427,7 +427,6 @@ test_that("les nombres et pourcentages sont valides", {
 })
 ```
 
-
 Et finalement, on peut vérifier qu'il n'y a pas eu d'erreur dans le regroupement des données en comparant le total de chirurgies dans les données originales avec le total dans les données regroupées.
 
 ```{r}
@@ -446,4 +445,5 @@ test_that("le regroupement conserve le nombre de chirurgies", {
 - Les données fournissent des informations sur des ensembles et des intervalles spécifiques, mais elles ne peuvent pas prédire le temps d’attente d’une personne en particulier.
 
 - La mesure de temps d'attente pour une chirurgie débute avec la décision du médecin d'opérer. Nous ne pouvons pas tenir compte d'autres segments d'attente comme le délai pour accéder à un médecin de famille ou à un médicin spécialiste.
+
 - Les données remontent jusqu'en février 2020, alors les informations pour l'année financière 2019-2020 ne sont pas complètes. L'année 2026-2027 n'est évidemment pas encore finale non plus.
