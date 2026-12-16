@@ -5,7 +5,7 @@ embed-resources: true
 
 ## Réalisation 1: trace du portfolio
 
-Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la semaine 11
+Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la semaine 11.
 
 Production: Un rapport quarto qui démontre le code pour créer une fonction qui calcule la moyenne des notes d’un étudiant et fait en sorte que la fonction retourne un objet de classe "resume_notes". Ensuite le rapport montre comment créer des méthodes print() et summary() pour la classe.
 
@@ -21,25 +21,32 @@ Ce que cette réalisation démontre: Programmation orientée objet. Créer une c
 
 Limite ou amélioration possible: Une amélioration serait de créer aussi une méthode plot() pour cette classe.
 
-Trace source dans le portfolio: [portfolio-stt6230-jidor2/semaines/semaine-11/exemple_objet.html at main · STT-4230-6230/portfolio-stt6230-jidor2](https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html)
+Trace source dans le portfolio: [Semaine 11 exemple_objet](https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html)
 
 ## Réalisation 2: projet
 
 Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régions différentes du Québec.
 
-Production: Un rapport quarto avec un menu de sélection et pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
+Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
 
-Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly
+Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly, DT
 
-Validation ou vérification: Les vérifications sont dans chirurgies_fonctions.R. On vérifie que la fonction qui produit les graphiques 
+Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont
+présentes et il n'y a pas de doublons; les pourcentages s'additionnent tous pour donner
+100% et les valeurs de pourcentages sont entre 0% et 100%; il n'y a pas de valeurs 
+manquantes; le total des chirurgies dans les données originales est le même que
+dans les données regroupées.
 
-Ce que cette réalisation démontre:
+Ce que cette réalisation démontre:Produire des tableaux et graphiques, regrouper
+les données selon certaines catégories
 
-Limite ou amélioration possible:
+Limite ou amélioration possible: Il serait intéressant de créer une carte des 
+régions de québec qui montre une information par rapport au délai d'attente pour
+chacune des régions, par exemple le pourcentage des chirurgies qui ont été performées
+après moins de six mois d'attente pour l'année financière passée.
 
-Trace source dans le projet ou le module:
+Trace source dans le projet ou le module: [Fichier scripts R pour les figures des chirurgies](https://github.com/STT-4230-6230/projet-stt4230-6230-a2026-equipe-01/tree/main/docs/Figures/Chirurgies/R)
 
-Lien public, seulement si autorisé:
 
 ## Justification technique courte
 
