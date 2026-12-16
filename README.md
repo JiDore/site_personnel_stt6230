@@ -44,11 +44,11 @@ Lien du site: <https://jidore.github.io/site_personnel_stt6230/>
 
 Lien du dépôt source: [JiDore/site_personnel_stt6230: Site personnel Quarto](https://github.com/JiDore/site_personnel_stt6230)
 
-Dernier commit pour le site:
+Dernier commit:
 
-[Version du dernier commit](https://github.com/JiDore/site_personnel_stt6230/tree/f3fbda9eecfc3567df65d21f4a8e6b438ce56add)
+[Version du dernier commit](https://github.com/JiDore/site_personnel_stt6230/tree/34f3471de36bdcb82f617b81ea18ca80b157c522)
 
-[Page du dernier commit](https://github.com/JiDore/site_personnel_stt6230/commit/f3fbda9eecfc3567df65d21f4a8e6b438ce56add)
+[Page du dernier commit](https://github.com/JiDore/site_personnel_stt6230/commit/34f3471de36bdcb82f617b81ea18ca80b157c522)
 
 Les deux réalisations sont dans la page Réalisations. Voici les rapports quartos des réalisations:
 
