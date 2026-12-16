@@ -4048,7 +4048,7 @@ vertical-align: -.125em;
    
   <ul>
   <li><a href="#réalisation-1-trace-du-portfolio" id="toc-réalisation-1-trace-du-portfolio" class="nav-link active" data-scroll-target="#réalisation-1-trace-du-portfolio">Réalisation 1: trace du portfolio</a></li>
-  <li><a href="#réalisation-2-projet-ou-module-avancé" id="toc-réalisation-2-projet-ou-module-avancé" class="nav-link" data-scroll-target="#réalisation-2-projet-ou-module-avancé">Réalisation 2: projet ou module avancé</a></li>
+  <li><a href="#réalisation-2-projet" id="toc-réalisation-2-projet" class="nav-link" data-scroll-target="#réalisation-2-projet">Réalisation 2: projet</a></li>
   <li><a href="#justification-technique-courte" id="toc-justification-technique-courte" class="nav-link" data-scroll-target="#justification-technique-courte">Justification technique courte</a></li>
   </ul>
 </nav>
@@ -4077,25 +4077,25 @@ vertical-align: -.125em;
 
 <section id="réalisation-1-trace-du-portfolio" class="level2">
 <h2 class="anchored" data-anchor-id="réalisation-1-trace-du-portfolio">Réalisation 1: trace du portfolio</h2>
-<p>Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la semaine 11</p>
+<p>Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la semaine 11.</p>
 <p>Production: Un rapport quarto qui démontre le code pour créer une fonction qui calcule la moyenne des notes d’un étudiant et fait en sorte que la fonction retourne un objet de classe “resume_notes”. Ensuite le rapport montre comment créer des méthodes print() et summary() pour la classe.</p>
 <p><a href="realisation_1/exemple_objet.html" target="_blank"> Consulter le rapport </a></p>
 <p>Outils: R, Quarto</p>
 <p>Validation ou vérification: class(resultat) donne bien “resume_notes”; print() affiche le message qu’on veut selon les notes données, le calcul de moyenne traite les NA de la manière voulue, la méthode print() accepte des arguments supplémentaires transmis à cat(), vérifier le output de summary().</p>
 <p>Ce que cette réalisation démontre: Programmation orientée objet. Créer une classe et des méthodes S3 qui sont spécifiques à cette classe. Présenter la démarche dans un rapport. Faire plusieurs vérifications pour s’assurer que les arguments sont traités de la manière voulue.</p>
 <p>Limite ou amélioration possible: Une amélioration serait de créer aussi une méthode plot() pour cette classe.</p>
-<p>Trace source dans le portfolio: <a href="https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html">portfolio-stt6230-jidor2/semaines/semaine-11/exemple_objet.html at main · STT-4230-6230/portfolio-stt6230-jidor2</a></p>
+<p>Trace source dans le portfolio: <a href="https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html">Semaine 11 exemple_objet</a></p>
 </section>
-<section id="réalisation-2-projet-ou-module-avancé" class="level2">
-<h2 class="anchored" data-anchor-id="réalisation-2-projet-ou-module-avancé">Réalisation 2: projet ou module avancé</h2>
+<section id="réalisation-2-projet" class="level2">
+<h2 class="anchored" data-anchor-id="réalisation-2-projet">Réalisation 2: projet</h2>
 <p>Contexte: Comparer les délais d’attente pour avoir une chirurgie dans les régions différentes du Québec.</p>
-<p>Production: Un rapport quarto avec un menu de sélection et pour voir le graphique selon la région.J’ai fait ce rapport spécifiquement pour ce site en utilisant le code que j’ai conçu pour le projet d’équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2</p>
-<p>Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly</p>
-<p>Validation ou vérification: Les vérifications sont dans chirurgies_fonctions.R. On vérifie que la fonction qui produit les graphiques</p>
-<p>Ce que cette réalisation démontre:</p>
-<p>Limite ou amélioration possible:</p>
-<p>Trace source dans le projet ou le module:</p>
-<p>Lien public, seulement si autorisé:</p>
+<p>Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J’ai fait ce rapport spécifiquement pour ce site en utilisant le code que j’ai conçu pour le projet d’équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2</p>
+<p><a href="realisation_2/chirurgies_par_region.html" target="_blank"> Consulter le rapport </a></p>
+<p>Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly, DT</p>
+<p>Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont présentes et il n’y a pas de doublons; les pourcentages s’additionnent tous pour donner 100% et les valeurs de pourcentages sont entre 0% et 100%; il n’y a pas de valeurs manquantes; le total des chirurgies dans les données originales est le même que dans les données regroupées.</p>
+<p>Ce que cette réalisation démontre: Produire des tableaux et graphiques, regrouper les données selon certaines catégories</p>
+<p>Limite ou amélioration possible: Il serait intéressant de créer une carte des régions de québec qui montre une information par rapport au délai d’attente pour chacune des régions, par exemple le pourcentage des chirurgies qui ont été performées après moins de six mois d’attente pour l’année financière passée.</p>
+<p>Trace source dans le projet ou le module: <a href="https://github.com/STT-4230-6230/projet-stt4230-6230-a2026-equipe-01/tree/main/docs/Figures/Chirurgies/R">Fichier scripts R pour les figures des chirurgies</a></p>
 </section>
 <section id="justification-technique-courte" class="level2">
 <h2 class="anchored" data-anchor-id="justification-technique-courte">Justification technique courte</h2>

@@ -29,6 +29,10 @@ Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régi
 
 Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
 
+<a href="realisation_2/chirurgies_par_region.html" target="_blank">
+  Consulter le rapport
+</a>
+
 Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly, DT
 
 Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont
@@ -37,7 +41,7 @@ présentes et il n'y a pas de doublons; les pourcentages s'additionnent tous pou
 manquantes; le total des chirurgies dans les données originales est le même que
 dans les données regroupées.
 
-Ce que cette réalisation démontre:Produire des tableaux et graphiques, regrouper
+Ce que cette réalisation démontre: Produire des tableaux et graphiques, regrouper
 les données selon certaines catégories
 
 Limite ou amélioration possible: Il serait intéressant de créer une carte des 
