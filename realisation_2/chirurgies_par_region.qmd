@@ -286,7 +286,7 @@ htmltools::tags$script(
 
 ## Graphiques
 
-Nous avons aussi fait des graphiques pour visualiser cet information. L'axe des Y représente les années financière, donc le total pour les 13 périodes financières. Sur l'axe des X, nous avons le nombre de chirugies. Nous pouvons voir cet axe changer en sélectionnant des régions différentes, par exemple pour Montréal la dernière graduation est de 400 000 chirurgies, alors que pour la région du Nord-du-Québec c'est seulement 1 200. Nous observons que le volume de patientsest très variable pour les différentes régions du Québec.
+Nous avons aussi fait des graphiques pour visualiser cet information. L'axe des Y représente les années financière, donc le total pour les 13 périodes financières. Sur l'axe des X, nous avons le nombre de chirugies. Nous pouvons voir cet axe changer en sélectionnant des régions différentes, par exemple pour Montréal la dernière graduation est de 400 000 chirurgies, alors que pour la région du Nord-du-Québec c'est seulement 1 200. Nous observons que le volume de patients est très variable pour les différentes régions du Québec.
 
 Pour chaque année financière nous avons trois barres qui représentent les trois catégories de temps d'attente différents, ce qui permet de visualiser le nombre de chirurgies effectuées à l'intérieur de chaque catégorie de temps d'attente.
 

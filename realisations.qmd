@@ -25,7 +25,7 @@ Trace source dans le portfolio: [Semaine 11 exemple_objet](https://github.com/ST
 
 Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régions différentes du Québec.
 
-Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
+Production: Un rapport quarto avec des menus de sélection pour voir le tableau et le graphique selon la région. J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
 
 <a href="realisation_2/chirurgies_par_region.html" target="_blank"> Consulter le rapport </a>
 
@@ -41,11 +41,11 @@ Trace source dans le projet ou le module: [Fichier scripts R pour les figures de
 
 ## Justification technique courte
 
-L'élément technique le plus intéressant de notre projet est sans doute l'utilisation du Git Action pour automatiser la collecte et la vérification des données. Nous avons fait ceci pour pouvoir bâtir une base de données à propos des salles d'urgence, vu que les sites web que nous avons trouvés n'avaient pas plus que 30 jours d'observations et nous voulions pouvoir les accumuler et ajouter la nouvelle du jour aux autres sans en perdre. Les vérifications des données, par exemple valider que les nouvelles données du jour ne sont pas seulement des données répétées de la journée d'avant, sont automatisées aussi.
+L'élément technique le plus intéressant de notre projet est sans doute l'utilisation du Git Action pour automatiser la collecte et la vérification des données. Nous avons fait ceci pour pouvoir bâtir une base de données à propos des salles d'urgence, vu que les sites web que nous avons trouvés n'avaient pas plus que 30 jours d'observations et nous voulions pouvoir les accumuler et ajouter les nouvelles informations de la journée aux autres sans en perdre. Les vérifications des données, par exemple valider que les nouvelles données du jour ne sont pas seulement des données répétées de la journée d'avant, sont automatisées aussi.
 
 #### Comparaison de deux approches de visualisation différentes
 
-Ensuite, comparons les graphiques produits pour la section sur les chirurgies à une autre option de représentation visuelle que nous avons contemplé.
+Ensuite, comparons les graphiques produits pour la section sur les chirurgies à une autre option de représentation visuelle que nous avons contemplée.
 
 Nos graphiques, tels que présentés dans le rapport, classent le nombre total de chirurgies d'une région par leur catégorie de délai d'attente pour chaque année financière. Une autre possibilité serait de représenter les proportions de chirurgies par délai d'attente à la place du nombre total: ceci permettrait une comparaison plus directe des temps d'attente entre les régions différentes.
 
@@ -176,6 +176,6 @@ creer_graphique_pourcentages <- function(region) {
 creer_graphique_pourcentages("RSS06")
 ```
 
-Avec ce type de graphiques, les barres on excarement la même longueur pour chaque année et pour toutes les régions, alors c'est plus facile de directement comparer quelle proportion des chirurgies sont effectuées dans un certain temps d'attente d'année en année et pour les différentes régions.
+Avec ce type de graphiques, les barres on exactement la même longueur pour chaque année et pour toutes les régions, alors c'est plus facile de directement comparer quelle proportion des chirurgies sont effectuées dans un certain temps d'attente d'année en année et pour les différentes régions.
 
 Par contre, nous perdons alors l'information concernant le volume de chirurgies performées dans la région, une information que nous avons jugée importante. Nous avons choisi de garder le nombre total de chirurgies sur l'axe des x pour voir un portrait plus complet de la situation dans une région.

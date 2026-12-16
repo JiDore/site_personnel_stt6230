@@ -1,5 +1,5 @@
 ---
-title: "Exemple objet et méthodes"
+title: "Exemple de la création d'un objet et des méthodes"
 format: html
 embed-resources: true
 ---
