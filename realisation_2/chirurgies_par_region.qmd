@@ -15,20 +15,21 @@ library(scales)
 library(testthat)
 library(crosstalk)
 library(plotly)
+library(DT)
 
 ```
 
 ## Projet et source
 
-L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](Taux d'occupation et temps d'attente dans les urgences du Québec - Index Santé) avec un Git Action, et les données des chirurgies proviennent de [Données Québec](Chirurgies - Portrait de la liste d'attente - Chirurgies - Portrait des délais d'attente - Données Québec).
+L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](Taux%20d'occupation%20et%20temps%20d'attente%20dans%20les%20urgences%20du%20Québec%20-%20Index%20Santé) avec un Git Action. Les données des chirurgies, eux, proviennent de [Données Québec](Chirurgies%20-%20Portrait%20de%20la%20liste%20d'attente%20-%20Chirurgies%20-%20Portrait%20des%20délais%20d'attente%20-%20Données%20Québec).
 
 Pour les chirurgies, le jeu de données compte les interventions en attente au bloc opératoire selon la période financière, la région socio-sanitaire, le délai d'attente (0-6 mois, 6-12 mois, et plus d'un an), et la spécialité.
 
-Ici je vais montrer les graphiques qu'on a produit pour les délais d'attente des chirurgies dans chaque région.
+Ici je vais montrer le tableau et les graphiques qu'on a produit pour les délais d'attente des chirurgies dans chaque région.
 
 #### Importation des données et préparation
 
-Nous regroupons les chirurgies par année financière, le total des 13 périodes financières.
+Nous préparons les données pour pouvoir créer les graphiques: nous regroupons les chirurgies par année financière, le total des 13 périodes financières, et nous ajoutons les noms des régions pour pouvoir montrer les noms à la place des codes régionaux.
 
 ```{r}
 #| label: importation données
@@ -74,6 +75,8 @@ regions <- tibble(
 
 ```
 
+Préparation des données partageables:
+
 ```{r}
 #| label: préparation
 
@@ -84,6 +87,14 @@ donnees_graphique <- chirurgie_avec_annee |>
     Total_chirurgies = sum(Total, na.rm = TRUE),
     .groups = "drop"
   ) |>
+  group_by(Nom_region, Annee) |>
+  mutate(
+    Pourcentage = round(
+      Total_chirurgies / sum(Total_chirurgies) * 100,
+      2
+    )
+  ) |>
+  ungroup() |>
   mutate(id = row_number())
 
 donnees_partagees <- SharedData$new(
@@ -93,14 +104,16 @@ donnees_partagees <- SharedData$new(
 )
 ```
 
+Sélection de la région
+
 ```{r}
 #| label: menu de sélection
 filter_select(
   id = "region",
-  label = "Sélectionner une région :",
+  label = "Sélectionner une ou deux régions :",
   sharedData = donnees_partagees,
   group = ~Nom_region,
-  multiple = FALSE,
+  multiple = TRUE,
   allLevels = FALSE
 )
 ```
@@ -138,6 +151,57 @@ htmltools::tags$script(
   ")
 )
 ```
+
+Tableaux:
+```{r}
+#| label: tableau interactif
+
+DT::datatable(
+  donnees_partagees,
+  rownames = FALSE,
+  colnames = c(
+    "Région",
+    "Année financière",
+    "Délais d'attente",
+    "Nombre de chirurgies",
+    "Pourcentage",
+    "ID"
+  ),
+  options = list(
+    pageLength = 15,
+    lengthChange = FALSE,
+    searching = FALSE,
+    ordering = TRUE,
+    columnDefs = list(
+      list(targets = 5, visible = FALSE)
+    ),
+    language = list(
+      emptyTable = "Aucune donnée disponible",
+      info = "Affichage de _START_ à _END_ sur _TOTAL_ lignes",
+      infoEmpty = "Aucune ligne disponible",
+      paginate = list(
+        previous = "Précédent",
+        `next` = "Suivant"
+      )
+    )
+  )
+) |>
+  DT::formatRound(
+    columns = "Pourcentage",
+    digits = 2
+  ) |>
+  DT::formatStyle(
+    columns = "Pourcentage",
+    background = DT::styleColorBar(
+      range(0, 100),
+      "#2471A3"
+    ),
+    backgroundSize = "100% 100%",
+    backgroundRepeat = "no-repeat",
+    backgroundPosition = "center"
+  )
+```
+
 
 ```{r}
 #| label: titre graphique
@@ -180,6 +244,8 @@ plot_ly(
     )
   )
 ```
+
+#### Vérifications:
 
 On vérifie les colonnes du jeu de données et que les données sont bien téléchargées.
 

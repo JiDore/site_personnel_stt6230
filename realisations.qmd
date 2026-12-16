@@ -23,7 +23,7 @@ Limite ou amélioration possible: Une amélioration serait de créer aussi une m
 
 Trace source dans le portfolio: [portfolio-stt6230-jidor2/semaines/semaine-11/exemple_objet.html at main · STT-4230-6230/portfolio-stt6230-jidor2](https://github.com/STT-4230-6230/portfolio-stt6230-jidor2/blob/main/semaines/semaine-11/exemple_objet.html)
 
-## Réalisation 2: projet ou module avancé
+## Réalisation 2: projet
 
 Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régions différentes du Québec.
 
