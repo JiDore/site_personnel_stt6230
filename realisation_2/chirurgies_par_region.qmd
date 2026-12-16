@@ -95,7 +95,7 @@ donnees_graphique <- chirurgie_avec_annee |>
     )
   ) |>
   ungroup() |>
-  mutate(id = row_number())
+  mutate(id = as.character(row_number()))
 
 donnees_partagees <- SharedData$new(
   donnees_graphique,
@@ -107,58 +107,50 @@ donnees_partagees <- SharedData$new(
 Sélection de la région
 
 ```{r}
-#| label: menu de sélection
-filter_select(
-  id = "region",
-  label = "Sélectionner une ou deux régions :",
-  sharedData = donnees_partagees,
-  group = ~Nom_region,
-  multiple = TRUE,
-  allLevels = FALSE
+#| label: menu et tableau
+
+# Menu indépendant du tableau
+menu_region_tableau <- htmltools::tags$div(
+  style = "margin-bottom: 15px;",
+
+  htmltools::tags$label(
+    `for` = "region-tableau",
+    "Sélectionner une région pour le tableau :"
+  ),
+
+  htmltools::tags$select(
+    id = "region-tableau",
+    class = "form-select",
+    style = "max-width: 350px;",
+
+    lapply(seq_len(nrow(regions)), function(i) {
+      htmltools::tags$option(
+        value = regions$Nom_region[i],
+        selected = (i == 1),
+        regions$Nom_region[i]
+      )
+    })
+  )
 )
-```
 
-```{r}
-#| label: enlever option menu all
-htmltools::tags$script(
-  htmltools::HTML("
-    $(function() {
-      const select = document.querySelector('#region select');
-      const menu = select && select.selectize;
-
-      if (!menu) return;
-
-      // Retirer l'option (all)
-      menu.removeOption('');
-
-      // Choisir la première région par défaut
-      const premiereRegion = Object.keys(menu.options)
-        .find(region => region !== '');
-
-      if (premiereRegion) {
-        menu.setValue(premiereRegion);
-      }
-
-      // Actualiser le sous-titre selon la région choisie
-      menu.on('change', function(region) {
-        document.getElementById('titre-region').textContent =
-          'Région : ' + region;
-      });
-
-      document.getElementById('titre-region').textContent =
-        'Région : ' + premiereRegion;
-    });
-  ")
-)
-```
-
-Tableaux:
-```{r}
-#| label: tableau interactif
-
-DT::datatable(
-  donnees_partagees,
+# Tableau interactif
+tableau_chirurgies <- DT::datatable(
+  donnees_graphique,
+  elementId = "tableau_chirurgies",
   rownames = FALSE,
+
+  options = list(
+    pageLength = 15,
+    lengthChange = FALSE,
+    searching = TRUE,
+    ordering = TRUE,
+    scrollX = TRUE,
+    dom = "tip",
+    columnDefs = list(
+      list(targets = 5, visible = FALSE)
+    )
+  ),
+
   colnames = c(
     "Région",
     "Année financière",
@@ -166,41 +158,145 @@ DT::datatable(
     "Nombre de chirurgies",
     "Pourcentage",
     "ID"
-  ),
-  options = list(
-    pageLength = 15,
-    lengthChange = FALSE,
-    searching = FALSE,
-    ordering = TRUE,
-    columnDefs = list(
-      list(targets = 5, visible = FALSE)
-    ),
-    language = list(
-      emptyTable = "Aucune donnée disponible",
-      info = "Affichage de _START_ à _END_ sur _TOTAL_ lignes",
-      infoEmpty = "Aucune ligne disponible",
-      paginate = list(
-        previous = "Précédent",
-        `next` = "Suivant"
-      )
-    )
   )
 ) |>
-  DT::formatRound(
-    columns = "Pourcentage",
-    digits = 2
+  DT::formatStyle(
+    columns = c(
+      "Nom_region",
+      "Annee",
+      "Delais_d.attente",
+      "Total_chirurgies",
+      "Pourcentage"
+    ),
+    textAlign = "center"
   ) |>
   DT::formatStyle(
-    columns = "Pourcentage",
-    background = DT::styleColorBar(
-      range(0, 100),
-      "#2471A3"
+    "Pourcentage",
+    backgroundColor = DT::styleInterval(
+      1:99,
+      grDevices::colorRampPalette(
+        c("#DCEAF7", "#2471A3")
+      )(100)
     ),
-    backgroundSize = "100% 100%",
-    backgroundRepeat = "no-repeat",
-    backgroundPosition = "center"
-  )
+    color = "black",
+    fontWeight = "bold"
+  ) |>
+  DT::formatString(
+    columns = "Pourcentage",
+    suffix = " %"
+  ) |>
+  htmlwidgets::onRender("
+    function(el, x) {
+
+      var tables = Array.from(
+        el.querySelectorAll('table.dataTable')
+      );
+
+      var tableNode = tables.find(function(t) {
+        return t.id === 'DataTables_Table_0';
+      });
+
+      if (!tableNode) {
+        console.error('Le tableau contenant les données est introuvable');
+        return;
+      }
+
+      var table = $(tableNode).DataTable();
+
+      var menu = document.getElementById('region-tableau');
+
+      if (!menu) {
+        console.error('Menu region-tableau introuvable');
+        return;
+      }
+
+      function filtrerTableau() {
+
+        var region = menu.value;
+
+        var recherche = '^' +
+          $.fn.dataTable.util.escapeRegex(region) +
+          '$';
+
+        table.column(0)
+          .search(recherche, true, false)
+          .draw();
+
+      }
+
+      filtrerTableau();
+
+      menu.addEventListener('change', filtrerTableau);
+
+    }
+  ")
+
+# Afficher le menu et le tableau
+htmltools::tagList(
+  menu_region_tableau,
+  tableau_chirurgies
+)
 ```
+
+
+```{r}
+#| label: enlever option menu all
+
+htmltools::tags$script(
+  htmltools::HTML("
+    $(function() {
+
+      const select = document.querySelector('#region select');
+      const menu = select && select.selectize;
+
+      if (!menu) return;
+
+      // Retirer l'option (All)
+      menu.removeOption('');
+
+      // Choisir la première région
+      const premiereRegion = Object.keys(menu.options)
+        .find(region => region !== '');
+
+      if (premiereRegion) {
+        menu.setValue(premiereRegion);
+      }
+
+      // Modifier le titre du graphique
+      menu.on('change', function(region) {
+
+        const titre = document.getElementById('titre-region');
+
+        if (titre) {
+          titre.textContent = 'Région : ' + region;
+        }
+
+      });
+
+      const titre = document.getElementById('titre-region');
+
+      if (titre && premiereRegion) {
+        titre.textContent = 'Région : ' + premiereRegion;
+      }
+
+    });
+  ")
+)
+```
+
+```{r}
+#| label: menu graphique
+crosstalk::filter_select(
+  id = "region",
+  label = "Sélectionner une région pour le graphique :",
+  sharedData = donnees_partagees,
+  group = ~Nom_region,
+  multiple = FALSE,
+  allLevels = FALSE
+)
+```
+
+
 
 
 ```{r}

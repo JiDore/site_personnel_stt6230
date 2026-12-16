@@ -1,0 +1,377 @@
+---
+title: "test"
+format: html
+---
+
+```{r}
+#| label: libraries
+#| include: false
+library(tidyverse)
+library(gt)
+library(scales)
+library(testthat)
+library(crosstalk)
+library(plotly)
+library(DT)
+
+```
+
+## Projet et source
+
+L'idée générale de notre projet était d'examiner le temps d'attente dans des salles d'urgence au Québec ainsi que les délais d'attente pour avoir une chirurgie. On a fait en sorte que les données des salles d'urgence soient téléchargées automatiquement du site web [Index Santé](Taux%20d'occupation%20et%20temps%20d'attente%20dans%20les%20urgences%20du%20Québec%20-%20Index%20Santé) avec un Git Action. Les données des chirurgies, eux, proviennent de [Données Québec](Chirurgies%20-%20Portrait%20de%20la%20liste%20d'attente%20-%20Chirurgies%20-%20Portrait%20des%20délais%20d'attente%20-%20Données%20Québec).
+
+Pour les chirurgies, le jeu de données compte les interventions en attente au bloc opératoire selon la période financière, la région socio-sanitaire, le délai d'attente (0-6 mois, 6-12 mois, et plus d'un an), et la spécialité.
+
+Ici je vais montrer le tableau et les graphiques qu'on a produit pour les délais d'attente des chirurgies dans chaque région.
+
+#### Importation des données et préparation
+
+Nous préparons les données pour pouvoir créer les graphiques: nous regroupons les chirurgies par année financière, le total des 13 périodes financières, et nous ajoutons les noms des régions pour pouvoir montrer les noms à la place des codes régionaux.
+
+```{r}
+#| label: importation données
+#importation fichier chirurgies
+chirurgie <- read.csv("Chirurgie_ListeAttente.csv")
+
+#ajouter une colonne avec l'année financière
+chirurgie_avec_annee <- chirurgie |>
+  mutate(Annee = paste0("20", substr(PeriodeAttente, 1, 2),
+                        "-20", substr(PeriodeAttente, 3, 4)))
+
+```
+
+```{r}
+#| label: tableau regions
+#creer tableau de correspondance des régions
+regions <- tibble(
+  Code_region = c(
+    "RSS01", "RSS02", "RSS03", "RSS04",
+    "RSS05", "RSS06", "RSS07", "RSS08",
+    "RSS09", "RSS10", "RSS11", "RSS12",
+    "RSS13", "RSS14", "RSS15", "RSS16"
+  ),
+  Nom_region = c(
+    "Bas-Saint-Laurent",
+    "Saguenay–Lac-Saint-Jean",
+    "Capitale-Nationale",
+    "Mauricie et Centre-du-Québec",
+    "Estrie",
+    "Montréal",
+    "Outaouais",
+    "Abitibi-Témiscamingue",
+    "Côte-Nord",
+    "Nord-du-Québec",
+    "Gaspésie–Îles-de-la-Madeleine",
+    "Chaudière-Appalaches",
+    "Laval",
+    "Lanaudière",
+    "Laurentides",
+    "Montérégie"
+  )
+)
+
+```
+
+Préparation des données partageables:
+
+```{r}
+#| label: préparation
+
+donnees_graphique <- chirurgie_avec_annee |>
+  left_join(regions, by = c("Region" = "Code_region")) |>
+  group_by(Nom_region, Annee, Delais_d.attente) |>
+  summarise(
+    Total_chirurgies = sum(Total, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  group_by(Nom_region, Annee) |>
+  mutate(
+    Pourcentage = round(
+      Total_chirurgies / sum(Total_chirurgies) * 100,
+      2
+    )
+  ) |>
+  ungroup() |>
+  mutate(id = as.character(row_number()))
+
+donnees_partagees <- SharedData$new(
+  donnees_graphique,
+  key = ~id,
+  group = "regions"
+)
+```
+
+Sélection de la région
+
+```{r}
+#| label: menu et tableau
+
+# Menu indépendant du tableau
+menu_region_tableau <- htmltools::tags$div(
+  style = "margin-bottom: 15px;",
+
+  htmltools::tags$label(
+    `for` = "region-tableau",
+    "Sélectionner une région pour le tableau :"
+  ),
+
+  htmltools::tags$select(
+    id = "region-tableau",
+    class = "form-select",
+    style = "max-width: 350px;",
+
+    lapply(seq_len(nrow(regions)), function(i) {
+      htmltools::tags$option(
+        value = regions$Nom_region[i],
+        selected = (i == 1),
+        regions$Nom_region[i]
+      )
+    })
+  )
+)
+
+# Tableau interactif
+tableau_chirurgies <- DT::datatable(
+  donnees_graphique,
+  elementId = "tableau_chirurgies",
+  rownames = FALSE,
+
+  options = list(
+    pageLength = 15,
+    lengthChange = FALSE,
+    searching = TRUE,
+    ordering = TRUE,
+    scrollX = TRUE,
+    dom = "tip",
+    columnDefs = list(
+      list(targets = 5, visible = FALSE)
+    )
+  ),
+
+  colnames = c(
+    "Région",
+    "Année financière",
+    "Délais d'attente",
+    "Nombre de chirurgies",
+    "Pourcentage",
+    "ID"
+  )
+) |>
+  DT::formatStyle(
+    columns = c(
+      "Nom_region",
+      "Annee",
+      "Delais_d.attente",
+      "Total_chirurgies",
+      "Pourcentage"
+    ),
+    textAlign = "center"
+  ) |>
+  DT::formatStyle(
+    "Pourcentage",
+    backgroundColor = DT::styleInterval(
+      1:99,
+      grDevices::colorRampPalette(
+        c("#DCEAF7", "#2471A3")
+      )(100)
+    ),
+    color = "black",
+    fontWeight = "bold"
+  ) |>
+  DT::formatString(
+    columns = "Pourcentage",
+    suffix = " %"
+  ) |>
+  htmlwidgets::onRender("
+    function(el, x) {
+
+      var tables = Array.from(
+        el.querySelectorAll('table.dataTable')
+      );
+
+      var tableNode = tables.find(function(t) {
+        return t.id === 'DataTables_Table_0';
+      });
+
+      if (!tableNode) {
+        console.error('Le tableau contenant les données est introuvable');
+        return;
+      }
+
+      var table = $(tableNode).DataTable();
+
+      var menu = document.getElementById('region-tableau');
+
+      if (!menu) {
+        console.error('Menu region-tableau introuvable');
+        return;
+      }
+
+      function filtrerTableau() {
+
+        var region = menu.value;
+
+        var recherche = '^' +
+          $.fn.dataTable.util.escapeRegex(region) +
+          '$';
+
+        table.column(0)
+          .search(recherche, true, false)
+          .draw();
+
+      }
+
+      filtrerTableau();
+
+      menu.addEventListener('change', filtrerTableau);
+
+    }
+  ")
+
+# Afficher le menu et le tableau
+htmltools::tagList(
+  menu_region_tableau,
+  tableau_chirurgies
+)
+```
+
+```{r}
+#| label: enlever option menu all
+
+htmltools::tags$script(
+  htmltools::HTML("
+    $(function() {
+
+      const select = document.querySelector('#region select');
+      const menu = select && select.selectize;
+
+      if (!menu) return;
+
+      // Retirer l'option (All)
+      menu.removeOption('');
+
+      // Choisir la première région
+      const premiereRegion = Object.keys(menu.options)
+        .find(region => region !== '');
+
+      if (premiereRegion) {
+        menu.setValue(premiereRegion);
+      }
+
+      // Modifier le titre du graphique
+      menu.on('change', function(region) {
+
+        const titre = document.getElementById('titre-region');
+
+        if (titre) {
+          titre.textContent = 'Région : ' + region;
+        }
+
+      });
+
+      const titre = document.getElementById('titre-region');
+
+      if (titre && premiereRegion) {
+        titre.textContent = 'Région : ' + premiereRegion;
+      }
+
+    });
+  ")
+)
+```
+
+```{r}
+#| label: menu graphique
+crosstalk::filter_select(
+  id = "region",
+  label = "Sélectionner une région pour le graphique :",
+  sharedData = donnees_partagees,
+  group = ~Nom_region,
+  multiple = FALSE,
+  allLevels = FALSE
+)
+```
+
+
+```{r}
+#| label: titre graphique
+htmltools::tags$h4(
+  id = "titre-region",
+  "Région sélectionnée"
+)
+```
+
+```{r}
+#| label: creer graphique
+plot_ly(
+  data = donnees_partagees,
+  x = ~Total_chirurgies,
+  y = ~Annee,
+  color = ~Delais_d.attente,
+  colors = c(
+    "0 à 6 mois" = "green3",
+    "6 à 12 mois" = "yellow1",
+    "Plus d'1 an" = "red3"
+  ),
+  type = "bar",
+  orientation = "h"
+) |>
+  layout(
+    barmode = "group",
+    title = list(
+      text = "Nombre de chirurgies selon le temps d'attente"
+    ),
+    xaxis = list(
+      title = "Nombre de chirurgies",
+      tickformat = ","
+    ),
+    yaxis = list(
+      title = "Année financière",
+      autorange = "reversed"
+    ),
+    legend = list(
+      title = list(text = "Temps d'attente")
+    )
+  )
+```
+
+#### Vérifications:
+
+On vérifie les colonnes du jeu de données et que les données sont bien téléchargées.
+
+```{r}
+#| label: verifier données
+library(testthat)
+
+test_that("les données du graphique ont la bonne structure", {
+  expect_true(all(c(
+    "Nom_region",
+    "Annee",
+    "Delais_d.attente",
+    "Total_chirurgies"
+  ) %in% names(donnees_graphique)))
+
+  expect_true(nrow(donnees_graphique) > 0)
+
+  expect_true(all(
+    donnees_graphique$Total_chirurgies >= 0
+  ))
+})
+```
+
+On vérifie ensuite que les 16 régions socio-sanitaires du Québec sont présentes et qu'il n'y ait pas de doublons.
+
+```{r}
+test_that("les régions sont correctement définies", {
+  expect_equal(nrow(regions), 16)
+
+  expect_equal(
+    length(unique(regions$Code_region)),
+    16
+  )
+
+  expect_true(
+    all(regions$Nom_region %in% donnees_graphique$Nom_region)
+  )
+})
+```
