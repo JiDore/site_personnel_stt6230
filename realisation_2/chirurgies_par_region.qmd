@@ -288,7 +288,7 @@ htmltools::tags$script(
 
 Nous avons aussi fait des graphiques pour visualiser cet information. L'axe des Y représente les années financière, donc le total pour les 13 périodes financières. Sur l'axe des X, nous avons le nombre de chirugies. Nous pouvons voir cet axe changer en sélectionnant des régions différentes, par exemple pour Montréal la dernière graduation est de 400 000 chirurgies, alors que pour la région du Nord-du-Québec c'est seulement 1 200. Nous observons que le volume de patientsest très variable pour les différentes régions du Québec.
 
-Pour chaque année financière nous avons trois barres qui représentent les trois catégories de temps d'attente différents, ce qui permet de visualiser les proportions pour chaque catégorie.
+Pour chaque année financière nous avons trois barres qui représentent les trois catégories de temps d'attente différents, ce qui permet de visualiser le nombre de chirurgies effectuées à l'intérieur de chaque catégorie de temps d'attente.
 
 ```{r}
 #| label: menu graphique
@@ -427,6 +427,7 @@ test_that("les nombres et pourcentages sont valides", {
 })
 ```
 
+
 Et finalement, on peut vérifier qu'il n'y a pas eu d'erreur dans le regroupement des données en comparant le total de chirurgies dans les données originales avec le total dans les données regroupées.
 
 ```{r}
@@ -445,3 +446,4 @@ test_that("le regroupement conserve le nombre de chirurgies", {
 - Les données fournissent des informations sur des ensembles et des intervalles spécifiques, mais elles ne peuvent pas prédire le temps d’attente d’une personne en particulier.
 
 - La mesure de temps d'attente pour une chirurgie débute avec la décision du médecin d'opérer. Nous ne pouvons pas tenir compte d'autres segments d'attente comme le délai pour accéder à un médecin de famille ou à un médicin spécialiste.
+- Les données remontent jusqu'en février 2020, alors les informations pour l'année financière 2019-2020 ne sont pas complètes. L'année 2026-2027 n'est évidemment pas encore finale non plus.

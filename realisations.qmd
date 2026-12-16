@@ -9,9 +9,7 @@ Contexte: Créer un objet et des méthodes S3 associées, utilisé pendant la se
 
 Production: Un rapport quarto qui démontre le code pour créer une fonction qui calcule la moyenne des notes d’un étudiant et fait en sorte que la fonction retourne un objet de classe "resume_notes". Ensuite le rapport montre comment créer des méthodes print() et summary() pour la classe.
 
-<a href="realisation_1/exemple_objet.html" target="_blank">
-  Consulter le rapport
-</a>
+<a href="realisation_1/exemple_objet.html" target="_blank"> Consulter le rapport </a>
 
 Outils: R, Quarto
 
@@ -29,31 +27,155 @@ Contexte: Comparer les délais d'attente pour avoir une chirurgie dans les régi
 
 Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J'ai fait ce rapport spécifiquement pour ce site en utilisant le code que j'ai conçu pour le projet d'équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2
 
-<a href="realisation_2/chirurgies_par_region.html" target="_blank">
-  Consulter le rapport
-</a>
+<a href="realisation_2/chirurgies_par_region.html" target="_blank"> Consulter le rapport </a>
 
 Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly, DT
 
-Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont
-présentes et il n'y a pas de doublons; les pourcentages s'additionnent tous pour donner
-100% et les valeurs de pourcentages sont entre 0% et 100%; il n'y a pas de valeurs 
-manquantes; le total des chirurgies dans les données originales est le même que
-dans les données regroupées.
+Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont présentes et il n'y a pas de doublons; les pourcentages s'additionnent tous pour donner 100% et les valeurs de pourcentages sont entre 0% et 100%; il n'y a pas de valeurs manquantes; le total des chirurgies dans les données originales est le même que dans les données regroupées.
 
-Ce que cette réalisation démontre: Produire des tableaux et graphiques, regrouper
-les données selon certaines catégories
+Ce que cette réalisation démontre: Produire des tableaux et graphiques, regrouper les données selon certaines catégories
 
-Limite ou amélioration possible: Il serait intéressant de créer une carte des 
-régions de québec qui montre une information par rapport au délai d'attente pour
-chacune des régions, par exemple le pourcentage des chirurgies qui ont été performées
-après moins de six mois d'attente pour l'année financière passée.
+Limite ou amélioration possible: Il serait intéressant de créer une carte des régions de québec qui montre une information par rapport au délai d'attente pour chacune des régions, par exemple le pourcentage des chirurgies qui ont été performées après moins de six mois d'attente pour l'année financière passée.
 
 Trace source dans le projet ou le module: [Fichier scripts R pour les figures des chirurgies](https://github.com/STT-4230-6230/projet-stt4230-6230-a2026-equipe-01/tree/main/docs/Figures/Chirurgies/R)
 
-
 ## Justification technique courte
 
-Expliquer un choix technique important: structure du dépôt, validation, dépendances, rendu Quarto, visualisation, fonction, test ou publication GitHub Pages.
+L'élément technique le plus intéressant de notre projet est sans doute l'utilisation du Git Action pour automatiser la collecte et la vérification des données. Nous avons fait ceci pour pouvoir bâtir une base de données à propos des salles d'urgence, vu que les sites web que nous avons trouvés n'avaient pas plus que 30 jours d'observations et nous voulions pouvoir les accumuler et ajouter la nouvelle du jour aux autres sans en perdre. Les vérifications des données, par exemple valider que les nouvelles données du jour ne sont pas seulement des données répétées de la journée d'avant, sont automatisées aussi.
 
-Pour STT-6230, ajouter une dimension plus avancée: comparaison d’approches, validation supplémentaire, analyse de performance, limite méthodologique ou justification d’architecture.
+#### Comparaison de deux approches de visualisation différentes
+
+Ensuite, comparons les graphiques produits pour la section sur les chirurgies à une autre option de représentation visuelle que nous avons contemplé.
+
+Nos graphiques, tels que présentés dans le rapport, classent le nombre total de chirurgies d'une région par leur catégorie de délai d'attente pour chaque année financière. Une autre possibilité serait de représenter les proportions de chirurgies par délai d'attente à la place du nombre total: ceci permettrait une comparaison plus directe des temps d'attente entre les régions différentes.
+
+Les graphiques ressembleraient à ceci:
+
+```{r}
+#| label: données + préparation
+#| include: false
+library(tidyverse)
+#importation fichier chirurgies
+chirurgie <- read.csv("realisation_2/Chirurgie_ListeAttente.csv")
+
+#ajouter une colonne avec l'année financière
+chirurgie_avec_annee <- chirurgie |>
+  mutate(Annee = paste0("20", substr(PeriodeAttente, 1, 2),
+                        "-20", substr(PeriodeAttente, 3, 4)))
+#creer tableau de correspondance des régions
+regions <- tibble(
+  Code_region = c(
+    "RSS01", "RSS02", "RSS03", "RSS04",
+    "RSS05", "RSS06", "RSS07", "RSS08",
+    "RSS09", "RSS10", "RSS11", "RSS12",
+    "RSS13", "RSS14", "RSS15", "RSS16"
+  ),
+  Nom_region = c(
+    "Bas-Saint-Laurent",
+    "Saguenay–Lac-Saint-Jean",
+    "Capitale-Nationale",
+    "Mauricie et Centre-du-Québec",
+    "Estrie",
+    "Montréal",
+    "Outaouais",
+    "Abitibi-Témiscamingue",
+    "Côte-Nord",
+    "Nord-du-Québec",
+    "Gaspésie–Îles-de-la-Madeleine",
+    "Chaudière-Appalaches",
+    "Laval",
+    "Lanaudière",
+    "Laurentides",
+    "Montérégie"
+  )
+)
+```
+
+```{r}
+#| label: fonction créer graphique
+#| include: false
+
+
+creer_graphique_pourcentages <- function(region) {
+
+  if (!is.character(region) || length(region) != 1 ||
+      is.na(region) || trimws(region) == "") {
+    stop("Erreur: Argument doit être un code de région")
+  }
+
+  if (!region %in% regions$Code_region) {
+    stop("Erreur : Ce code de région n'est pas dans les données.")
+  }
+
+  nom_region <- regions |>
+    filter(Code_region == region) |>
+    pull(Nom_region)
+
+  resume_region <- chirurgie_avec_annee |>
+    filter(Region == region) |>
+    group_by(Annee, Delais_d.attente) |>
+    summarise(
+      Total_chirurgies = sum(Total, na.rm = TRUE),
+      .groups = "drop"
+    ) |>
+    group_by(Annee) |>
+    mutate(
+      Pourcentage = Total_chirurgies /
+        sum(Total_chirurgies) * 100
+    ) |>
+    ungroup()
+
+  graphique <- resume_region |>
+    ggplot(aes(
+      x = Annee,
+      y = Pourcentage,
+      fill = Delais_d.attente
+    )) +
+    geom_col(
+      position = "stack",
+      color = "honeydew4",
+      linewidth = 0.25
+    ) +
+    coord_flip() +
+    scale_y_continuous(
+      breaks = seq(0, 100, 20),
+      labels = function(x) paste0(x, "%"),
+      expand = c(0, 0)
+    ) +
+    scale_fill_manual(values = c(
+      "0 à 6 mois" = "green3",
+      "6 à 12 mois" = "yellow1",
+      "Plus d'1 an" = "red3"
+    )) +
+    scale_x_discrete(
+      limits = rev(unique(resume_region$Annee))
+    ) +
+    labs(
+      title = "Proportion des chirurgies selon le temps d'attente",
+      subtitle = paste("Région :", nom_region),
+      x = "Année financière",
+      y = "Pourcentage des chirurgies",
+      fill = "Temps d'attente"
+    ) +
+    theme_bw() +
+    theme(
+      legend.background = element_rect(
+        color = "honeydew4",
+        fill = "white"
+      )
+    )
+
+  return(graphique)
+}
+
+```
+
+```{r}
+#| label: graphique montréal
+#| echo: false
+creer_graphique_pourcentages("RSS06")
+```
+
+Avec ce type de graphiques, les barres on excarement la même longueur pour chaque année et pour toutes les régions, alors c'est plus facile de directement comparer quelle proportion des chirurgies sont effectuées dans un certain temps d'attente d'année en année et pour les différentes régions.
+
+Par contre, nous perdons alors l'information concernant le volume de chirurgies performées dans la région, une information que nous avons jugée importante. Nous avons choisi de garder le nombre total de chirurgies sur l'axe des x pour voir un portrait plus complet de la situation dans une région.
