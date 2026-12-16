@@ -27,7 +27,7 @@ Pour les chirurgies, le jeu de données compte les interventions en attente au b
 
 Ici je vais montrer le tableau et les graphiques qu'on a produit pour les délais d'attente des chirurgies dans chaque région.
 
-#### Importation des données et préparation
+## Importation des données et préparation
 
 Nous préparons les données pour pouvoir créer les graphiques: nous regroupons les chirurgies par année financière, le total des 13 périodes financières, et nous ajoutons les noms des régions pour pouvoir montrer les noms à la place des codes régionaux.
 
@@ -75,8 +75,6 @@ regions <- tibble(
 
 ```
 
-Préparation des données partageables:
-
 ```{r}
 #| label: préparation
 
@@ -104,7 +102,9 @@ donnees_partagees <- SharedData$new(
 )
 ```
 
-Sélection de la région
+## Tableaux
+
+Le menu de sélection permet de filtrer par les régions différentes pour voir dans le [tableau](#tableau_chirurgies) le pourcentage des chirurgies par catégorie de délai d'attente pour les années financières différentes. Plus que la case de pourcentage est foncée, plus que le pourcentage est élevé. Nous avons aussi le nombre de chirurgies que ces pourcentages représentent, un nombre qui peut varier beaucoup pour les régions différentes.
 
 ```{r}
 #| label: menu et tableau
@@ -238,9 +238,9 @@ htmltools::tagList(
 )
 ```
 
-
 ```{r}
 #| label: enlever option menu all
+#| include: false
 
 htmltools::tags$script(
   htmltools::HTML("
@@ -284,8 +284,15 @@ htmltools::tags$script(
 )
 ```
 
+## Graphiques
+
+Nous avons aussi fait des graphiques pour visualiser cet information. L'axe des Y représente les années financière, donc le total pour les 13 périodes financières. Sur l'axe des X, nous avons le nombre de chirugies. Nous pouvons voir cet axe changer en sélectionnant des régions différentes, par exemple pour Montréal la dernière graduation est de 400 000 chirurgies, alors que pour la région du Nord-du-Québec c'est seulement 1 200. Nous observons que le volume de patientsest très variable pour les différentes régions du Québec.
+
+Pour chaque année financière nous avons trois barres qui représentent les trois catégories de temps d'attente différents, ce qui permet de visualiser les proportions pour chaque catégorie.
+
 ```{r}
 #| label: menu graphique
+#| include: false
 crosstalk::filter_select(
   id = "region",
   label = "Sélectionner une région pour le graphique :",
@@ -296,11 +303,9 @@ crosstalk::filter_select(
 )
 ```
 
-
-
-
 ```{r}
 #| label: titre graphique
+#| include: false
 htmltools::tags$h4(
   id = "titre-region",
   "Région sélectionnée"
@@ -341,12 +346,15 @@ plot_ly(
   )
 ```
 
-#### Vérifications:
+## Vérifications
 
-On vérifie les colonnes du jeu de données et que les données sont bien téléchargées.
+Il y a plusieurs tests à faire pour valider l'importation des données et la création des figures.
+
+Premièrement, on peut vérifier que les colonnes du jeu de données et que les données sont bien téléchargées.
 
 ```{r}
 #| label: verifier données
+#| echo: true
 library(testthat)
 
 test_that("les données du graphique ont la bonne structure", {
@@ -368,6 +376,7 @@ test_that("les données du graphique ont la bonne structure", {
 On vérifie ensuite que les 16 régions socio-sanitaires du Québec sont présentes et qu'il n'y ait pas de doublons.
 
 ```{r}
+#| echo: true
 test_that("les régions sont correctement définies", {
   expect_equal(nrow(regions), 16)
 
