@@ -46,9 +46,9 @@ Lien du dépôt source: [JiDore/site_personnel_stt6230: Site personnel Quarto](h
 
 Dernier commit:
 
-[Version du dernier commit](https://github.com/JiDore/site_personnel_stt6230/tree/34f3471de36bdcb82f617b81ea18ca80b157c522)
+[Version du dernier commit](https://github.com/JiDore/site_personnel_stt6230/tree/303b6a3d08da962df52f06d111a87d321e96a7d9)
 
-[Page du dernier commit](https://github.com/JiDore/site_personnel_stt6230/commit/34f3471de36bdcb82f617b81ea18ca80b157c522)
+[Page du dernier commit](https://github.com/JiDore/site_personnel_stt6230/commit/303b6a3d08da962df52f06d111a87d321e96a7d9)
 
 Les deux réalisations sont dans la page Réalisations. Voici les rapports quartos des réalisations:
 
