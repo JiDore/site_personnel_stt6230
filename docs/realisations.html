@@ -4089,7 +4089,7 @@ vertical-align: -.125em;
 <section id="réalisation-2-projet" class="level2">
 <h2 class="anchored" data-anchor-id="réalisation-2-projet">Réalisation 2: projet</h2>
 <p>Contexte: Comparer les délais d’attente pour avoir une chirurgie dans les régions différentes du Québec.</p>
-<p>Production: Un rapport quarto avec un menu de sélection pour voir le graphique selon la région.J’ai fait ce rapport spécifiquement pour ce site en utilisant le code que j’ai conçu pour le projet d’équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2</p>
+<p>Production: Un rapport quarto avec des menus de sélection pour voir le tableau et le graphique selon la région. J’ai fait ce rapport spécifiquement pour ce site en utilisant le code que j’ai conçu pour le projet d’équipe, ce code est dans chirurgies_fonctions.R dans le dossier realisation_2</p>
 <p><a href="realisation_2/chirurgies_par_region.html" target="_blank"> Consulter le rapport </a></p>
 <p>Outils: R, Quarto, tidyverse, gt, scales, testthat, crosstalk, plotly, DT</p>
 <p>Validation ou vérification: Les colonnes sont bien téléchargées; les 16 régions sont présentes et il n’y a pas de doublons; les pourcentages s’additionnent tous pour donner 100% et les valeurs de pourcentages sont entre 0% et 100%; il n’y a pas de valeurs manquantes; le total des chirurgies dans les données originales est le même que dans les données regroupées.</p>
@@ -4099,10 +4099,10 @@ vertical-align: -.125em;
 </section>
 <section id="justification-technique-courte" class="level2">
 <h2 class="anchored" data-anchor-id="justification-technique-courte">Justification technique courte</h2>
-<p>L’élément technique le plus intéressant de notre projet est sans doute l’utilisation du Git Action pour automatiser la collecte et la vérification des données. Nous avons fait ceci pour pouvoir bâtir une base de données à propos des salles d’urgence, vu que les sites web que nous avons trouvés n’avaient pas plus que 30 jours d’observations et nous voulions pouvoir les accumuler et ajouter la nouvelle du jour aux autres sans en perdre. Les vérifications des données, par exemple valider que les nouvelles données du jour ne sont pas seulement des données répétées de la journée d’avant, sont automatisées aussi.</p>
+<p>L’élément technique le plus intéressant de notre projet est sans doute l’utilisation du Git Action pour automatiser la collecte et la vérification des données. Nous avons fait ceci pour pouvoir bâtir une base de données à propos des salles d’urgence, vu que les sites web que nous avons trouvés n’avaient pas plus que 30 jours d’observations et nous voulions pouvoir les accumuler et ajouter les nouvelles informations de la journée aux autres sans en perdre. Les vérifications des données, par exemple valider que les nouvelles données du jour ne sont pas seulement des données répétées de la journée d’avant, sont automatisées aussi.</p>
 <section id="comparaison-de-deux-approches-de-visualisation-différentes" class="level4">
 <h4 class="anchored" data-anchor-id="comparaison-de-deux-approches-de-visualisation-différentes">Comparaison de deux approches de visualisation différentes</h4>
-<p>Ensuite, comparons les graphiques produits pour la section sur les chirurgies à une autre option de représentation visuelle que nous avons contemplé.</p>
+<p>Ensuite, comparons les graphiques produits pour la section sur les chirurgies à une autre option de représentation visuelle que nous avons contemplée.</p>
 <p>Nos graphiques, tels que présentés dans le rapport, classent le nombre total de chirurgies d’une région par leur catégorie de délai d’attente pour chaque année financière. Une autre possibilité serait de représenter les proportions de chirurgies par délai d’attente à la place du nombre total: ceci permettrait une comparaison plus directe des temps d’attente entre les régions différentes.</p>
 <p>Les graphiques ressembleraient à ceci:</p>
 <div class="cell">
@@ -4114,7 +4114,7 @@ vertical-align: -.125em;
 </div>
 </div>
 </div>
-<p>Avec ce type de graphiques, les barres on excarement la même longueur pour chaque année et pour toutes les régions, alors c’est plus facile de directement comparer quelle proportion des chirurgies sont effectuées dans un certain temps d’attente d’année en année et pour les différentes régions.</p>
+<p>Avec ce type de graphiques, les barres on exactement la même longueur pour chaque année et pour toutes les régions, alors c’est plus facile de directement comparer quelle proportion des chirurgies sont effectuées dans un certain temps d’attente d’année en année et pour les différentes régions.</p>
 <p>Par contre, nous perdons alors l’information concernant le volume de chirurgies performées dans la région, une information que nous avons jugée importante. Nous avons choisi de garder le nombre total de chirurgies sur l’axe des x pour voir un portrait plus complet de la situation dans une région.</p>
 
 
