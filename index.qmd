@@ -41,4 +41,4 @@ sciences de la santé
 ## Liens
 
 - GitHub: <https://github.com/JiDore>
-- Site publié: <https://identifiant.github.io/nom-du-depot/>
+- Site publié: <https://jidore.github.io/site_personnel_stt6230/>
