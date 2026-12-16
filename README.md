@@ -54,4 +54,4 @@ Les deux réalisations sont dans la page Réalisations. Voici les rapports quart
 
 [Réalisation 1](https://jidore.github.io/site_personnel_stt6230/realisation_1/exemple_objet.html)
 
-[Réalisation 2](Délais d’attente de chirurgies par région – J. Dore)
+[Réalisation 2](https://jidore.github.io/site_personnel_stt6230/realisation_2/chirurgies_par_region.html)
