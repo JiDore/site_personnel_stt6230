@@ -3,16 +3,14 @@ title: "Déclaration IA"
 embed-resources: true
 ---
 
-Indiquer ici les usages significatifs de l’IA générative qui ont influencé le texte, la structure, le code ou le design du site.
+Outil utilisé: Chatgpt
 
-Pour chaque usage significatif:
+Le texte du site n'a pas été influencé par l'IA.
 
-- outil utilisé;
-- tâche demandée;
-- éléments conservés;
-- vérifications effectuées;
-- modifications apportées.
+Pour le design du site, j'ai demandé à l'IA comment changer la palette de couleurs. J'ai demandé de mettre en vert et j'ai utilisé le code suggéré pour modifier \_quarto.yml et styles.css. J'ai vérifié que j'aimais le résultat en ouvrant le site.
 
-Si aucun usage significatif n’a influencé le site, écrire:
+Ensuite, pour l'onglet "Parcours", j'ai utilisé l'IA quand j'ai eu l'idée de créer des blocs pour les cours différents qui montrent une description du cours quand on clique dessus. J'ai dû faire un assez long processus d'essai-erreur avant d'aboutir à la version courante. Par exemple, au début je voulais montrer les cours en grille, mais alors je n'aimais pas comment le texte s'affichait donc j'ai décidé de faire l'affichage en lignes à la place.
 
-> Aucun usage significatif de l’IA générative n’a influencé le site remis.
+Pour la partie "Réalisations": la réalisation 1 est tirée directement du portfolio donc je n'ai pas eu besoin d'un outil IA. Par contre pour la réalisation 2, la version du projet a été créée avec Shiny pour faire la sélection de régions, et je voulait utiliser ici un quarto classique à la place. J'ai donc utiliser l'IA pour rendre les tableaux et graphiques interactifs. J'ai suivi la recommandation d'utiliser `plotly`, `DT` et `crosstalk`. Ce processus a aussi inclus beaucoup d'essais et d'erreurs, je faisais toujours un render pour tester le code suggéré et faire des ajustements. Par exemple, l'IA a suggéré au début un seul menu de sélection pour le tableau et graphique mais j'ai préféré séparer en deux parties différentes avec leur propre menu.
+
+Aussi dans la réalisation 2, j'ai utilisé l'IA pour ajouter des vérifications. J'en avait déjà dans le [code original](realisation_2/chirurgies_fonctions.R), mais je voulais ajouter une ligne de description avec un icône au tests pour faire partie du rapport, et je voulais voir des idées de vérifications que je n'avais pas pensé à faire moi-même. Par exmeple, la vérification formelle des noms de colonnes téléchargées est nouvelle car originalement j'ai juste ouvert le jeu de données importées pour l'examiner. Aussi, la vérification qui compare le total de chirurgies dans les données originales avec le total dans les données regroupées est également nouvelle. J'ai bien sur choisi les suggestions d'IA que je trouvais faisaient du sens dans le contexte du projet.

@@ -1,9 +1,50 @@
+
+/* Fond général */
 body {
+  background-color: #F6F8F5;
+  color: #34443A;
   line-height: 1.6;
 }
 
-h1,
-h2,
-h3 {
+/* Titres */
+h1, h2, h3 {
+  color: #315C48;
+  font-weight: 600;
   letter-spacing: 0;
+}
+
+/* Liens */
+a {
+  color: #56876D;
+}
+
+a:hover {
+  color: #315C48;
+}
+
+/* Barre de navigation */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Table des matières */
+#TOC {
+  border-left: 3px solid #8EAD98;
+  padding-left: 12px;
+}
+
+/* Séparateurs */
+hr {
+  border-color: #D5E1D8;
+}
+
+/* Texte en gras */
+strong {
+  color: #315C48;
+}
+
+/* Sélection de texte */
+::selection {
+  background-color: #D5E5D9;
+  color: #244735;
 }
