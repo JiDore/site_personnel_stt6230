@@ -42,4 +42,3 @@ sciences de la santé
 
 - GitHub: <https://github.com/JiDore>
 - Site publié: <https://identifiant.github.io/nom-du-depot/>
-- Portfolio public ou trace publique, si autorisé: <lien>
